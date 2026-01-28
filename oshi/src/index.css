@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+/* Oshi's Clothing Design System
+   Colors: White, Pink, Cherry Red, Ash Gray
+   Typography: Inter (body) + Playfair Display (headings)
+   Style: Premium fashion brand aesthetic
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 15%;
+
+    /* Pink - Primary brand color */
+    --primary: 330 81% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Light pink for secondary elements */
+    --secondary: 330 60% 96%;
+    --secondary-foreground: 330 81% 40%;
+
+    /* Ash gray for muted elements */
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+
+    /* Pink accent */
+    --accent: 330 81% 95%;
+    --accent-foreground: 330 81% 40%;
+
+    /* Cherry red for CTAs and prices */
+    --destructive: 0 84% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Cherry red as a custom token */
+    --cherry: 0 84% 50%;
+    --cherry-foreground: 0 0% 100%;
+
+    /* Borders and inputs */
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 330 81% 60%;
+
+    --radius: 1rem;
+
+    /* Sidebar tokens */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 0 0% 25%;
+    --sidebar-primary: 330 81% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 330 60% 96%;
+    --sidebar-accent-foreground: 330 81% 40%;
+    --sidebar-border: 0 0% 92%;
+    --sidebar-ring: 330 81% 60%;
+
+    /* Custom gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(330 60% 96%) 0%, hsl(0 0% 100%) 50%, hsl(330 81% 98%) 100%);
+    --gradient-pink: linear-gradient(135deg, hsl(330 81% 60%) 0%, hsl(340 80% 55%) 100%);
+    --gradient-cherry: linear-gradient(135deg, hsl(0 84% 50%) 0%, hsl(350 80% 45%) 100%);
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(0 0% 0% / 0.08);
+    --shadow-card: 0 8px 30px -8px hsl(0 0% 0% / 0.1);
+    --shadow-hover: 0 12px 40px -12px hsl(330 81% 60% / 0.25);
+  }
+
+  .dark {
+    --background: 0 0% 5%;
+    --foreground: 0 0% 95%;
+
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 330 81% 65%;
+    --primary-foreground: 0 0% 5%;
+
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 0 0% 15%;
+    --accent-foreground: 0 0% 95%;
+
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 0 0% 95%;
+
+    --cherry: 0 70% 55%;
+    --cherry-foreground: 0 0% 100%;
+
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 330 81% 65%;
+
+    --sidebar-background: 0 0% 8%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 330 81% 65%;
+    --sidebar-primary-foreground: 0 0% 5%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 0 0% 18%;
+    --sidebar-ring: 330 81% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer components {
+  .btn-cherry {
+    @apply bg-cherry text-white hover:opacity-90 transition-all duration-300;
+  }
+
+  .btn-pink {
+    @apply bg-primary text-white hover:opacity-90 transition-all duration-300;
+  }
+
+  .text-cherry {
+    color: hsl(var(--cherry));
+  }
+
+  .bg-cherry {
+    background-color: hsl(var(--cherry));
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-pink {
+    background: var(--gradient-pink);
+  }
+
+  .gradient-cherry {
+    background: var(--gradient-cherry);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-hover {
+    box-shadow: var(--shadow-hover);
+  }
+}
