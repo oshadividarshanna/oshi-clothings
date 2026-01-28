@@ -7,6 +7,7 @@ import { FirebaseProvider, useFirebase, useFirebaseApp, useFirestore, useAuth } 
 import { useCollection } from './firestore/use-collection';
 import { useDoc } from './firestore/use-doc';
 import { FirebaseClientProvider } from './client-provider';
+import { manageUserInFirestore } from './firestore/users';
 
 export type FirebaseInstances = {
   app: FirebaseApp;
@@ -21,8 +22,8 @@ export function initializeFirebase(): FirebaseInstances {
     return firebaseInstances;
   }
 
-  if (!firebaseConfig || !('apiKey' in firebaseConfig)) {
-    throw new Error('Firebase config is not set up correctly in src/firebase/config.ts. It appears to be empty.');
+  if (!firebaseConfig || !('apiKey' in firebaseConfig) || firebaseConfig.apiKey.includes('placeholder')) {
+    throw new Error('Firebase config is not set up correctly in src/firebase/config.ts. It appears to be using placeholder values.');
   }
 
   const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
@@ -44,4 +45,5 @@ export {
   useFirebaseApp,
   useFirestore,
   useAuth,
+  manageUserInFirestore,
 };

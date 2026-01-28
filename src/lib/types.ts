@@ -29,9 +29,10 @@ export interface Category {
   productCount: number;
 }
 
-export interface User {
+export interface UserProfile {
   id: string;
   email: string;
   name: string;
   role: 'user' | 'admin';
+  createdAt?: any;
 }

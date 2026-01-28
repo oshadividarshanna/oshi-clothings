@@ -15,14 +15,14 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useAuth } from '@/firebase';
-import { useUser } from '@/firebase/auth/use-user';
 import { signOutUser } from '@/firebase/auth/auth';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
+import { useUserProfile } from '@/hooks/use-user-profile';
 
 export function UserNav() {
-  const { user, loading } = useUser();
+  const { user, loading } = useUserProfile();
   const auth = useAuth();
   const router = useRouter();
 
@@ -87,6 +87,11 @@ export function UserNav() {
           <DropdownMenuItem asChild>
              <Link href="/orders">Orders</Link>
           </DropdownMenuItem>
+          {user.role === 'admin' && (
+            <DropdownMenuItem asChild>
+              <Link href="/admin/dashboard">Admin Dashboard</Link>
+            </DropdownMenuItem>
+          )}
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={handleLogout}>
@@ -104,7 +109,7 @@ function UserIcon(props: any) {
         xmlns="http://www.w3.org/2000/svg"
         width="24"
         height="24"
-        viewBox="0 0 24 24"
+        viewBox="0 0 24"
         fill="none"
         stroke="currentColor"
         strokeWidth="2"

@@ -1,17 +1,27 @@
 'use client';
-import { useAuth } from '@/firebase';
-import { signOutUser } from '@/firebase/auth/auth';
+import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { useRequireAuth } from '@/hooks/use-require-auth';
+import { useAuth } from '@/firebase';
+import { signOutUser } from '@/firebase/auth/auth';
 import { toast } from 'sonner';
+import { useUserProfile } from '@/hooks/use-user-profile';
 
 export default function ProfilePage() {
-  const { user, loading } = useRequireAuth();
+  const { user, loading } = useUserProfile();
   const auth = useAuth();
   const router = useRouter();
+
+  useEffect(() => {
+    if (!loading && !user) {
+      router.push('/login');
+    }
+    if (!loading && user?.role === 'admin') {
+      router.replace('/admin/dashboard');
+    }
+  }, [user, loading, router]);
 
   const handleLogout = async () => {
     try {
@@ -23,12 +33,8 @@ export default function ProfilePage() {
     }
   }
 
-  if (loading) {
+  if (loading || !user || user.role === 'admin') {
     return <div className="container mx-auto py-12 text-center">Loading...</div>;
-  }
-  
-  if (!user) {
-    return null; // or a redirect component
   }
   
   const getInitials = (name: string | null | undefined) => {

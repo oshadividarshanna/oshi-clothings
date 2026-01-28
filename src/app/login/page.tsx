@@ -13,8 +13,9 @@ import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { toast } from 'sonner';
-import { useAuth } from '@/firebase';
+import { useAuth, useFirestore } from '@/firebase';
 import { signInWithEmail, signInWithGoogle } from '@/firebase/auth/auth';
+import { manageUserInFirestore } from '@/firebase/firestore/users';
 
 const formSchema = z.object({
   email: z.string().email({ message: 'Please enter a valid email.' }),
@@ -25,6 +26,7 @@ const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const auth = useAuth();
+  const firestore = useFirestore();
   const router = useRouter();
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -38,9 +40,12 @@ const Login = () => {
   const handleSubmit = async (values: z.infer<typeof formSchema>) => {
     setIsLoading(true);
     try {
-      await signInWithEmail(auth, values.email, values.password);
-      toast.success('Signed in successfully!');
-      router.push('/profile');
+      const user = await signInWithEmail(auth, values.email, values.password);
+      if (user) {
+        await manageUserInFirestore(firestore, user);
+        toast.success('Signed in successfully!');
+        router.push('/profile');
+      }
     } catch (error: any) {
       toast.error(error.message);
     } finally {
@@ -49,12 +54,18 @@ const Login = () => {
   };
 
   const handleGoogleLogin = async () => {
+    setIsLoading(true);
     try {
-      await signInWithGoogle(auth);
-      toast.success('Signed in successfully with Google!');
-      router.push('/profile');
+      const user = await signInWithGoogle(auth);
+      if(user) {
+          await manageUserInFirestore(firestore, user);
+          toast.success('Signed in successfully with Google!');
+          router.push('/profile');
+      }
     } catch (error: any) {
       toast.error(error.message);
+    } finally {
+        setIsLoading(false);
     }
   };
 
@@ -143,7 +154,7 @@ const Login = () => {
             </span>
           </div>
 
-          <Button variant="outline" size="lg" className="w-full rounded-full" onClick={handleGoogleLogin}>
+          <Button variant="outline" size="lg" className="w-full rounded-full" onClick={handleGoogleLogin} disabled={isLoading}>
             <svg className="w-5 h-5 mr-2" viewBox="0 0 24 24">
               <path
                 fill="currentColor"

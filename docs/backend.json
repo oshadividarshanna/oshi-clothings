@@ -18,6 +18,10 @@
           "type": "string",
           "enum": ["user", "admin"],
           "description": "The user's role."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
         }
       },
       "required": ["name", "email", "role"]
