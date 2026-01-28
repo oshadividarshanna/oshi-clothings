@@ -14,7 +14,8 @@ import { Separator } from '@/components/ui/separator';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { toast } from 'sonner';
-import { useAuth, signUpWithEmail, signInWithGoogle } from '@/firebase/auth/auth';
+import { useAuth } from '@/firebase';
+import { signUpWithEmail, signInWithGoogle } from '@/firebase/auth/auth';
 
 const formSchema = z.object({
   name: z.string().min(1, { message: 'Name is required.' }),

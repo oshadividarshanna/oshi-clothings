@@ -13,7 +13,8 @@ import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { toast } from 'sonner';
-import { useAuth, signInWithEmail, signInWithGoogle } from '@/firebase/auth/auth';
+import { useAuth } from '@/firebase';
+import { signInWithEmail, signInWithGoogle } from '@/firebase/auth/auth';
 
 const formSchema = z.object({
   email: z.string().email({ message: 'Please enter a valid email.' }),

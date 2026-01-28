@@ -1,5 +1,6 @@
 'use client';
-import { useAuth, signOutUser } from '@/firebase';
+import { useAuth } from '@/firebase';
+import { signOutUser } from '@/firebase/auth/auth';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
