@@ -8,6 +8,7 @@ import { CartProvider } from "@/context/CartContext";
 import { WishlistProvider } from "@/context/WishlistContext";
 import { ThemeProvider } from "next-themes";
 import React from "react";
+import { FirebaseClientProvider } from "@/firebase";
 
 const queryClient = new QueryClient();
 
@@ -20,13 +21,15 @@ export function Providers({ children }: { children: React.ReactNode }) {
     >
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
-          <CartProvider>
-            <WishlistProvider>
-              {children}
-              <Toaster />
-              <Sonner />
-            </WishlistProvider>
-          </CartProvider>
+          <FirebaseClientProvider>
+            <CartProvider>
+              <WishlistProvider>
+                {children}
+                <Toaster />
+                <Sonner />
+              </WishlistProvider>
+            </CartProvider>
+          </FirebaseClientProvider>
         </TooltipProvider>
       </QueryClientProvider>
     </ThemeProvider>
