@@ -3,7 +3,7 @@ import { Toaster } from "@/components/ui/toaster"
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'MathWhiz',
+  title: 'mama kasun',
   description: 'A powerful and intuitive calculator for all your mathematical needs.',
 };
 

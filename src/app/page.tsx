@@ -8,7 +8,7 @@ export default function Home() {
   return (
     <main className="flex min-h-screen w-full flex-col items-center justify-center bg-background p-4 font-body">
       <div className="w-full max-w-sm">
-        <h1 className="text-4xl font-bold text-center mb-2 text-primary font-headline">MathWhiz</h1>
+        <h1 className="text-4xl font-bold text-center mb-2 text-primary font-headline">mama kasun</h1>
         <p className="text-center text-muted-foreground mb-6">Your everyday calculation companion.</p>
         <Tabs defaultValue="calculator" className="w-full">
           <TabsList className="grid w-full grid-cols-2">
