@@ -1,11 +1,12 @@
 'use client';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ShoppingBag, Heart, Search, Menu, X, User } from 'lucide-react';
+import { ShoppingBag, Heart, Search, Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import { useCart } from '@/context/CartContext';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { UserNav } from '../auth/user-nav';
 
 const navLinks = [
   { name: 'New Arrivals', href: '/shop?filter=new' },
@@ -67,11 +68,9 @@ export const Header = () => {
                 <Heart className="w-5 h-5" />
               </Link>
             </Button>
-            <Button variant="ghost" size="icon" asChild aria-label="Account">
-              <Link href="/login">
-                <User className="w-5 h-5" />
-              </Link>
-            </Button>
+            
+            <UserNav />
+
             <Button variant="ghost" size="icon" className="relative" asChild aria-label="Cart">
               <Link href="/cart">
                 <ShoppingBag className="w-5 h-5" />
