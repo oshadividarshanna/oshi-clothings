@@ -28,6 +28,7 @@ export function useDoc<T>(
       setLoading(false);
       return;
     }
+    setLoading(true);
 
     const unsubscribe = onSnapshot(ref, (doc) => {
       if (doc.exists()) {

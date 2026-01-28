@@ -45,6 +45,7 @@ export function useCollection<T>(
       setLoading(false);
       return;
     }
+    setLoading(true);
 
     const unsubscribe = onSnapshot(
       q,
