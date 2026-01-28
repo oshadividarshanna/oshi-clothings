@@ -6,7 +6,8 @@ import {
   DocumentReference,
   DocumentData,
 } from 'firebase/firestore';
-import { useFirestore } from '../provider';
+import { FirestorePermissionError, type SecurityRuleContext } from '../errors';
+import { errorEmitter } from '../error-emitter';
 
 type UseDocOptions = {
   idField?: string;
@@ -30,17 +31,31 @@ export function useDoc<T>(
 
     const unsubscribe = onSnapshot(ref, (doc) => {
       if (doc.exists()) {
-        const data = doc.data() as T;
+        const newData = doc.data() as T;
         if (idField) {
-          (data as any)[idField] = doc.id;
+          (newData as any)[idField] = doc.id;
         }
         if (refField) {
-          (data as any)[refField] = doc.ref;
+          (newData as any)[refField] = doc.ref;
         }
-        setData(data);
+        setData(prevData => {
+          if (JSON.stringify(prevData) !== JSON.stringify(newData)) {
+            return newData;
+          }
+          return prevData;
+        });
       } else {
         setData(null);
       }
+      setLoading(false);
+    },
+    async (serverError) => {
+      const permissionError = new FirestorePermissionError({
+        path: ref.path,
+        operation: 'get',
+      } satisfies SecurityRuleContext);
+
+      errorEmitter.emit('permission-error', permissionError);
       setLoading(false);
     });
 
