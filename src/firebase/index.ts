@@ -21,8 +21,8 @@ export function initializeFirebase(): FirebaseInstances {
     return firebaseInstances;
   }
 
-  if (!firebaseConfig) {
-    throw new Error('Firebase config not found');
+  if (!firebaseConfig || !('apiKey' in firebaseConfig)) {
+    throw new Error('Firebase config is not set up correctly in src/firebase/config.ts. It appears to be empty.');
   }
 
   const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
