@@ -1,14 +1,11 @@
 import { Product, Category } from './types';
+import { PlaceHolderImages } from './placeholder-images';
 
-const product1 = '/product-1.jpg';
-const product2 = '/product-2.jpg';
-const product3 = '/product-3.jpg';
-const product4 = '/product-4.jpg';
-const product5 = '/product-5.jpg';
-const product6 = '/product-6.jpg';
-const collectionDresses = '/collection-dresses.jpg';
-const collectionTops = '/collection-tops.jpg';
-const collectionAccessories = '/collection-accessories.jpg';
+const getImageData = (id: string) => PlaceHolderImages.find(img => img.id === id);
+
+const getImageUrl = (id: string) => getImageData(id)?.imageUrl || `https://picsum.photos/seed/${id}/600/800`;
+const getImageHint = (id: string) => getImageData(id)?.imageHint;
+
 
 export const products: Product[] = [
   {
@@ -16,8 +13,9 @@ export const products: Product[] = [
     name: 'Silk Blush Blouse',
     price: 89,
     originalPrice: 120,
-    image: product1,
-    images: [product1],
+    image: getImageUrl('product-1'),
+    imageHint: getImageHint('product-1'),
+    images: [getImageUrl('product-1')],
     category: 'tops',
     colors: ['Pink', 'White', 'Black'],
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
@@ -31,8 +29,9 @@ export const products: Product[] = [
     id: '2',
     name: 'Summer Breeze Dress',
     price: 145,
-    image: product2,
-    images: [product2],
+    image: getImageUrl('product-2'),
+    imageHint: getImageHint('product-2'),
+    images: [getImageUrl('product-2')],
     category: 'dresses',
     colors: ['White', 'Cream', 'Light Blue'],
     sizes: ['XS', 'S', 'M', 'L'],
@@ -47,8 +46,9 @@ export const products: Product[] = [
     name: 'Classic Noir Blazer',
     price: 195,
     originalPrice: 250,
-    image: product3,
-    images: [product3],
+    image: getImageUrl('product-3'),
+    imageHint: getImageHint('product-3'),
+    images: [getImageUrl('product-3')],
     category: 'outerwear',
     colors: ['Black', 'Navy'],
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
@@ -62,8 +62,9 @@ export const products: Product[] = [
     id: '4',
     name: 'Parisian Trench Coat',
     price: 285,
-    image: product4,
-    images: [product4],
+    image: getImageUrl('product-4'),
+    imageHint: getImageHint('product-4'),
+    images: [getImageUrl('product-4')],
     category: 'outerwear',
     colors: ['Beige', 'Black', 'Camel'],
     sizes: ['S', 'M', 'L', 'XL'],
@@ -78,8 +79,9 @@ export const products: Product[] = [
     name: 'Floral Garden Skirt',
     price: 78,
     originalPrice: 95,
-    image: product5,
-    images: [product5],
+    image: getImageUrl('product-5'),
+    imageHint: getImageHint('product-5'),
+    images: [getImageUrl('product-5')],
     category: 'bottoms',
     colors: ['Floral Print'],
     sizes: ['XS', 'S', 'M', 'L'],
@@ -92,8 +94,9 @@ export const products: Product[] = [
     id: '6',
     name: 'Cashmere Rose Sweater',
     price: 165,
-    image: product6,
-    images: [product6],
+    image: getImageUrl('product-6'),
+    imageHint: getImageHint('product-6'),
+    images: [getImageUrl('product-6')],
     category: 'tops',
     colors: ['Dusty Rose', 'Cream', 'Gray'],
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
@@ -109,19 +112,22 @@ export const categories: Category[] = [
   {
     id: 'dresses',
     name: 'Dresses',
-    image: collectionDresses,
+    image: getImageUrl('collection-dresses'),
+    imageHint: getImageHint('collection-dresses'),
     productCount: 42,
   },
   {
     id: 'tops',
     name: 'Tops & Blouses',
-    image: collectionTops,
+    image: getImageUrl('collection-tops'),
+    imageHint: getImageHint('collection-tops'),
     productCount: 68,
   },
   {
     id: 'accessories',
     name: 'Accessories',
-    image: collectionAccessories,
+    image: getImageUrl('collection-accessories'),
+    imageHint: getImageHint('collection-accessories'),
     productCount: 35,
   },
 ];

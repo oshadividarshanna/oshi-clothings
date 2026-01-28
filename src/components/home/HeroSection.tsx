@@ -4,8 +4,12 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
-const heroImage = '/hero-main.jpg';
+const heroImageObject = PlaceHolderImages.find(img => img.id === 'hero-main');
+const heroImage = heroImageObject?.imageUrl || 'https://picsum.photos/seed/hero/1920/1080';
+const heroImageHint = heroImageObject?.imageHint || 'fashion model';
+
 
 export const HeroSection = () => {
   return (
@@ -18,6 +22,7 @@ export const HeroSection = () => {
           fill
           style={{objectFit: 'cover'}}
           priority
+          data-ai-hint={heroImageHint}
         />
         <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/50 to-transparent" />
       </div>

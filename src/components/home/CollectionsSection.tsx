@@ -42,6 +42,7 @@ export const CollectionsSection = () => {
                   fill
                   style={{objectFit: 'cover'}}
                   className="transition-transform duration-700 group-hover:scale-110"
+                  data-ai-hint={category.imageHint}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/20 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-6 text-background">

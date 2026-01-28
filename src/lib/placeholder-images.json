@@ -1,3 +1,64 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-main",
+      "description": "Main hero image for Oshi's Clothing Collection",
+      "imageUrl": "https://images.unsplash.com/photo-1611042553484-d61f84d22784?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmYXNoaW9uJTIwbW9kZWx8ZW58MHx8fHwxNzY5NTM4MzMwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fashion model"
+    },
+    {
+      "id": "product-1",
+      "description": "Silk Blush Blouse",
+      "imageUrl": "https://images.unsplash.com/photo-1756376755233-d3abcd9a5edb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzaWxrJTIwYmxvdXNlfGVufDB8fHx8MTc2OTYwMjE0OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "silk blouse"
+    },
+    {
+      "id": "product-2",
+      "description": "Summer Breeze Dress",
+      "imageUrl": "https://images.unsplash.com/photo-1532675432006-329c6fed7045?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzdW1tZXIlMjBkcmVzc3xlbnwwfHx8fDE3Njk2MDc5NzV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "summer dress"
+    },
+    {
+      "id": "product-3",
+      "description": "Classic Noir Blazer",
+      "imageUrl": "https://images.unsplash.com/photo-1727515546577-f7d82a47b51d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxibGFjayUyMGJsYXplcnxlbnwwfHx8fDE3Njk1Nzc3NjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "black blazer"
+    },
+    {
+      "id": "product-4",
+      "description": "Parisian Trench Coat",
+      "imageUrl": "https://images.unsplash.com/photo-1633821879282-0c4e91f96232?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx0cmVuY2glMjBjb2F0fGVufDB8fHx8MTc2OTUzNTc3NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "trench coat"
+    },
+    {
+      "id": "product-5",
+      "description": "Floral Garden Skirt",
+      "imageUrl": "https://images.unsplash.com/photo-1589721447702-681d2a63afaf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxmbG9yYWwlMjBza2lydHxlbnwwfHx8fDE3Njk1NzgyMDF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "floral skirt"
+    },
+    {
+      "id": "product-6",
+      "description": "Cashmere Rose Sweater",
+      "imageUrl": "https://images.unsplash.com/photo-1670603917227-3fd6882dbf97?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2FzaG1lcmUlMjBzd2VhdGVyfGVufDB8fHx8MTc2OTYwOTI3MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cashmere sweater"
+    },
+    {
+      "id": "collection-dresses",
+      "description": "Collection of dresses",
+      "imageUrl": "https://images.unsplash.com/photo-1768845431775-2ecb56c50204?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZHJlc3MlMjBjb2xsZWN0aW9ufGVufDB8fHx8MTc2OTYxNDc1OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dress collection"
+    },
+    {
+      "id": "collection-tops",
+      "description": "Collection of tops",
+      "imageUrl": "https://images.unsplash.com/photo-1723126004568-206c5ee9f6f7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx0b3BzJTIwYmxvdXNlc3xlbnwwfHx8fDE3Njk2MTQ3NTh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tops blouses"
+    },
+    {
+      "id": "collection-accessories",
+      "description": "Collection of accessories",
+      "imageUrl": "https://images.unsplash.com/photo-1492707892479-7bc8d5a4ee93?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmYXNoaW9uJTIwYWNjZXNzb3JpZXN8ZW58MHx8fHwxNzY5NTQyMTA5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fashion accessories"
+    }
+  ]
 }

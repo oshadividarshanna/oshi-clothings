@@ -4,6 +4,7 @@ export interface Product {
   price: number;
   originalPrice?: number;
   image: string;
+  imageHint?: string;
   images?: string[];
   category: string;
   colors?: string[];
@@ -26,6 +27,7 @@ export interface Category {
   id: string;
   name: string;
   image: string;
+  imageHint?: string;
   productCount: number;
 }
 

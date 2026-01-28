@@ -39,6 +39,7 @@ export const ProductCard = ({ product, index = 0 }: ProductCardProps) => {
             fill
             style={{objectFit: "cover"}}
             className="transition-transform duration-500 group-hover:scale-105"
+            data-ai-hint={product.imageHint}
           />
           
           {/* Badges */}
