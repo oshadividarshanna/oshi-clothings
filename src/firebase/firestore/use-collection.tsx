@@ -60,12 +60,7 @@ export function useCollection<T>(
           return data as T;
         });
 
-        setData(prevDocs => {
-          if (JSON.stringify(prevDocs) !== JSON.stringify(docs)) {
-            return docs;
-          }
-          return prevDocs;
-        });
+        setData(docs);
         setLoading(false);
       },
       async (serverError) => {

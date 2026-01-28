@@ -38,12 +38,7 @@ export function useDoc<T>(
         if (refField) {
           (newData as any)[refField] = doc.ref;
         }
-        setData(prevData => {
-          if (JSON.stringify(prevData) !== JSON.stringify(newData)) {
-            return newData;
-          }
-          return prevData;
-        });
+        setData(newData);
       } else {
         setData(null);
       }
